@@ -1,0 +1,121 @@
+/* Avatar bolinha */
+#chat-avatar {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+#chat-avatar:hover { transform: scale(1.1); }
+#chat-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Caixa de chat */
+#chat-box {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 420px;       /* aumentei um pouco a largura */
+  height: 450px;      /* aumentei a altura para caber os botões */
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.4s ease;
+}
+
+#chat-box.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#messages {
+  padding: 10px;
+  overflow-y: auto;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+#input-area {
+  display: flex;
+  gap: 5px;           /* espaço entre os botões */
+  border-top: 1px solid #ffb2b2;
+  padding: 8px;
+}
+
+#userInput {
+  flex-grow: 1;
+  border: 1px solid #ffc7c7;
+  border-radius: 5px;
+  padding: 8px;
+}
+
+/* Botões */
+#sendBtn, #clearBtn {
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+#sendBtn {
+  background: #5dade2;
+  color: white;
+}
+
+#clearBtn {
+  background: #ff3923;
+  color: white;
+}
+
+
+/* Balões */
+.message {
+  margin: 5px 0;
+  padding: 8px 12px;
+  border-radius: 15px;
+  max-width: 70%;
+  word-wrap: break-word;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.4s forwards;
+}
+
+.user {
+  background: #d1f7c4;
+  align-self: flex-end;   /* joga para a direita */
+  border-bottom-right-radius: 0; /* estilo tipo chat */
+}
+
+/* Mensagens do bot (esquerda) */
+.bot {
+  background: #f1f0f0;
+  align-self: flex-start; /* joga para a esquerda */
+  border-bottom-left-radius: 0;
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+#input-area {
+  display: flex;
+  border-top: 1px solid #ccc;
+}
+#userInput {
+  flex-grow: 1;
+  border: none;
+  padding: 10px;
+}
